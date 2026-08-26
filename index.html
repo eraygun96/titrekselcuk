@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>101 · Skor Tahtası</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root {
+    --page-bg: #e9e0c4;
+    --surface: #f7f1e0;
+    --surface-2: #efe6cd;
+    --ink: #201b14;
+    --ink-soft: #6b6047;
+    --line: #d8cca4;
+    --line-strong: #c6b788;
+    --felt: #0f4636;
+    --felt-ink: #eef4f0;
+    --accent: #0f4636;
+    --accent-ink: #f5efdd;
+    --shadow: 0 1px 0 rgba(32,27,20,0.06), 0 8px 20px -12px rgba(32,27,20,0.35);
+
+    --pc0: #ac3226;
+    --pc1: #234f96;
+    --pc2: #b9821d;
+    --pc3: #2a241c;
+    --pc4: #1f6f5c;
+    --pc5: #6b3a63;
+
+    --up: #2f7a4f;
+    --down: #a83b30;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --page-bg: #0c2119;
+      --surface: #133128;
+      --surface-2: #17392e;
+      --ink: #f1e9d2;
+      --ink-soft: #a99d7c;
+      --line: #2a4c3e;
+      --line-strong: #386652;
+      --felt: #0a1a15;
+      --felt-ink: #eef4f0;
+      --accent: #2f7a5c;
+      --accent-ink: #f5efdd;
+      --shadow: 0 1px 0 rgba(0,0,0,0.2), 0 12px 24px -14px rgba(0,0,0,0.6);
+
+      --pc0: #e2685a;
+      --pc1: #6b9bea;
+      --pc2: #e3ac48;
+      --pc3: #cfc5a5;
+      --pc4: #4fae95;
+      --pc5: #b775ab;
+
+      --up: #56b57e;
+      --down: #e2685a;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --page-bg: #0c2119;
+    --surface: #133128;
+    --surface-2: #17392e;
+    --ink: #f1e9d2;
+    --ink-soft: #a99d7c;
+    --line: #2a4c3e;
+    --line-strong: #386652;
+    --felt: #0a1a15;
+    --felt-ink: #eef4f0;
+    --accent: #2f7a5c;
+    --accent-ink: #f5efdd;
+    --shadow: 0 1px 0 rgba(0,0,0,0.2), 0 12px 24px -14px rgba(0,0,0,0.6);
+
+    --pc0: #e2685a;
+    --pc1: #6b9bea;
+    --pc2: #e3ac48;
+    --pc3: #cfc5a5;
+    --pc4: #4fae95;
+    --pc5: #b775ab;
+
+    --up: #56b57e;
+    --down: #e2685a;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: var(--page-bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .wrap {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 0 0 96px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--felt);
+    color: var(--felt-ink);
+    padding: 18px 20px 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.15);
+  }
+
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    min-width: 0;
+  }
+
+  h1 span {
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    opacity: 0.72;
+    display: block;
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 240px;
+  }
+
+  .header-icons { display: flex; gap: 8px; flex: none; }
+
+  .icon-btn {
+    appearance: none;
+    border: 1px solid rgba(238,244,240,0.28);
+    background: rgba(238,244,240,0.08);
+    color: var(--felt-ink);
+    border-radius: 10px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    cursor: pointer;
+    flex: none;
+  }
+
+  .icon-btn:active { background: rgba(238,244,240,0.18); }
+
+  main {
+    flex: 1;
+    padding: 18px 16px 0;
+  }
+
+  .stackgap { display: flex; flex-direction: column; gap: 20px; }
+
+  .block { display: flex; flex-direction: column; gap: 10px; }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding: 0 2px;
+  }
+
+  /* leaderboard */
+  .lb-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .lb-row {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 12px 14px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .lb-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .lb-id { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .lb-id .p-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex-shrink: 1; }
+
+  .rank-badge {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--pc);
+    border: 1.5px solid var(--pc);
+    border-radius: 999px;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .mini-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--dc); flex: none; }
+
+  .p-name { font-weight: 700; font-size: 14.5px; letter-spacing: -0.01em; }
+  .name-badge { font-size: 14px; line-height: 1; margin-left: 1px; }
+
+  .p-score {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    flex: none;
+  }
+
+  .progress-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .progress-fill { height: 100%; border-radius: 999px; }
+
+  .stat-caps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-caps b { color: var(--ink); }
+  .stat-caps .trend.up { color: var(--up); font-weight: 700; }
+  .stat-caps .trend.down { color: var(--down); font-weight: 700; }
+
+  .result-pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    flex: none;
+  }
+
+  .result-pill.win { background: rgba(47,122,79,0.15); color: var(--up); }
+  .result-pill.lose { background: rgba(168,59,48,0.15); color: var(--down); }
+  .result-pill.mid { background: var(--surface-2); color: var(--ink-soft); }
+
+  .cta {
+    appearance: none;
+    border: none;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    padding: 15px 18px;
+    border-radius: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: var(--shadow);
+    width: 100%;
+  }
+
+  .cta:active { filter: brightness(0.94); }
+  .cta[disabled] { opacity: 0.4; cursor: default; }
+  .cta.danger { background: var(--down); color: #fff; }
+
+  .ghost-btn {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .ghost-btn:active { background: var(--surface-2); }
+
+  .empty-state {
+    background: var(--surface);
+    border: 1px dashed var(--line-strong);
+    border-radius: 14px;
+    padding: 26px 18px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* history rows */
+  .history-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .history-row {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .history-index { font-size: 11px; font-weight: 800; color: var(--ink-soft); width: 30px; flex: none; }
+  .history-order { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+
+  .mini-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--surface-2);
+    border-radius: 999px;
+    padding: 3px 9px 3px 6px;
+  }
+
+  .mini-pts { font-variant-numeric: tabular-nums; font-weight: 700; opacity: 0.65; font-size: 11px; }
+
+  /* setup screen */
+  .field { display: flex; flex-direction: column; gap: 8px; }
+
+  .field label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .text-input {
+    width: 100%;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 12px 13px;
+    font-size: 15px;
+    font-family: inherit;
+  }
+
+  .text-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .text-input::placeholder { color: var(--ink-soft); opacity: 0.7; }
+
+  .roster-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .roster-chip {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 9px 14px 9px 11px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .roster-chip.selected { border-color: var(--pc); background: var(--surface-2); }
+  .roster-chip .check { font-size: 11px; color: var(--pc); font-weight: 800; }
+
+  .add-player-row { display: flex; gap: 8px; }
+  .add-player-row .text-input { flex: 1; }
+
+  .selection-hint { font-size: 12.5px; color: var(--ink-soft); }
+  .selection-hint.ok { color: var(--up); font-weight: 700; }
+
+  /* cezalı hesaplayıcı popup */
+  .penalty-board { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .pcard {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: var(--shadow);
+  }
+
+  .pcard.leader { border-color: var(--up); background: rgba(47,122,79,0.08); }
+  .pcard.last { border-color: var(--down); background: rgba(168,59,48,0.08); }
+
+  .pc-total {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+  }
+
+  .pcard.leader .pc-total { color: var(--up); }
+  .pcard.last .pc-total { color: var(--down); }
+
+  .pc-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pcard.leader .pc-name, .pcard.last .pc-name { color: var(--ink); }
+
+  .pc-delta { font-size: 11px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+  .pen-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .pen-col { display: flex; flex-direction: column; gap: 6px; align-items: center; min-width: 0; }
+  .pen-col-label { font-size: 11px; font-weight: 700; color: var(--ink-soft); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+  .pen-chips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+
+  .pen-chip {
+    appearance: none;
+    background: rgba(168,59,48,0.12);
+    color: var(--down);
+    border: 1px solid rgba(168,59,48,0.3);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  .pen-add {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px dashed var(--line-strong);
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 15px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex: none;
+  }
+
+  .hand-table { display: flex; flex-direction: column; gap: 6px; }
+  .hand-row { display: grid; grid-template-columns: 26px repeat(4, 1fr); gap: 6px; align-items: center; }
+
+  .hr-index {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-strong);
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    flex: none;
+  }
+
+  .hand-row.current .hr-index { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+  .hr-cell {
+    appearance: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 4px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 14.5px;
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .hr-cell.empty { color: var(--ink-soft); font-weight: 500; border-style: dashed; }
+  .hr-cell.neg { color: var(--down); }
+  .hr-cell:disabled { cursor: default; }
+
+  .numeric-input {
+    font-size: 26px;
+    font-weight: 800;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  }
+
+  /* round entry sheet */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,14,12,0.5);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 20;
+  }
+
+  .overlay.open { display: flex; }
+
+  .sheet {
+    background: var(--page-bg);
+    width: 100%;
+    max-width: 460px;
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px calc(20px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+
+  @media (min-width: 540px) {
+    .overlay { align-items: center; }
+    .sheet { border-radius: 18px; max-height: 80vh; }
+  }
+
+  .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .sheet-head h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+  .sheet-head p { margin: 2px 0 0; font-size: 13px; color: var(--ink-soft); }
+
+  #sheetBody, #histBody { display: flex; flex-direction: column; gap: 14px; }
+
+  .sitout-hint { font-size: 13px; color: var(--ink-soft); }
+
+  .order-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+  .slot {
+    border: 1.5px dashed var(--line-strong);
+    border-radius: 12px;
+    padding: 8px 6px;
+    text-align: center;
+    min-height: 62px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: var(--surface);
+  }
+
+  .slot.filled { border-style: solid; border-color: var(--pc); }
+  .slot-rank { font-size: 10px; font-weight: 800; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+  .slot-name { font-size: 12.5px; font-weight: 700; }
+  .slot-pts { font-size: 10px; font-weight: 700; color: var(--pc); font-variant-numeric: tabular-nums; }
+
+  .chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .chip {
+    appearance: none;
+    border: 1.5px solid var(--pc);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 13px 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .chip .mini-dot { width: 10px; height: 10px; }
+  .chip:active { background: var(--surface-2); }
+  .chip[disabled] { opacity: 0.35; cursor: default; }
+
+  .sheet-actions { display: flex; gap: 10px; }
+  .sheet-actions .ghost-btn { flex: 1; }
+  .sheet-actions .cta { flex: 1.4; }
+
+  /* confirm / action / game-over overlays */
+  .confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,14,12,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+    padding: 20px;
+  }
+
+  .confirm-overlay.open { display: flex; }
+
+  .confirm-card {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 20px;
+    max-width: 340px;
+    width: 100%;
+    max-height: 82vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .confirm-card p { margin: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+  .confirm-card h3 { margin: 0; font-size: 16px; font-weight: 800; }
+  .confirm-card .iddia { font-size: 13px; color: var(--ink-soft); }
+
+  .rb-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; }
+  .result-banner { display: flex; flex-direction: column; gap: 9px; background: var(--surface-2); border-radius: 12px; padding: 12px 13px; }
+
+  .stack-actions { display: flex; flex-direction: column; gap: 10px; }
+  .stack-actions .cta, .stack-actions .ghost-btn { width: 100%; }
+
+  /* history overlay */
+  .game-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .game-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  .game-item:active { background: var(--surface-2); }
+  .gi-title { font-weight: 700; font-size: 14.5px; }
+  .gi-meta { font-size: 11.5px; color: var(--ink-soft); }
+
+  /* wheel picker (bitiş puanı seçimi) */
+  .target-picker-row { display: flex; align-items: center; gap: 12px; }
+
+  .wheel-picker {
+    position: relative;
+    width: 108px;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    scrollbar-width: none;
+    flex: none;
+  }
+
+  .wheel-picker::-webkit-scrollbar { display: none; }
+
+  .wheel-indicator {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1.5px solid var(--line-strong);
+    border-bottom: 1.5px solid var(--line-strong);
+    background: var(--surface-2);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .wheel-track { position: relative; z-index: 2; }
+
+  .wheel-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  .wheel-item.selected { color: var(--ink); font-size: 22px; font-weight: 800; }
+
+  .target-picker-suffix { font-size: 13px; font-weight: 600; color: var(--ink-soft); max-width: 120px; }
+
+  .target-inline-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+
+  /* olay günlüğü (komik oyun içi bildirimler, kalıcı liste) */
+  .event-log-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .event-log-row {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .overlay.open .sheet { animation: rise 0.22s ease-out; }
+  }
+
+  @keyframes rise {
+    from { transform: translateY(16px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="header-row">
+      <h1>101<span id="headerSubtitle">Skor Tahtası</span></h1>
+      <div class="header-icons">
+        <button class="icon-btn" id="historyBtn" title="Geçmiş oyunlar" aria-label="Geçmiş oyunlar">🕘</button>
+        <button class="icon-btn" id="menuBtn" title="Oyun menüsü" aria-label="Oyun menüsü" style="display:none">⋯</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainArea"></main>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <h2 id="sheetTitle">Partiyi Sırala</h2>
+        <p id="sheetSubtitle">Bitiş sırasına göre oyunculara dokun</p>
+      </div>
+      <button class="icon-btn" id="closeSheetBtn" aria-label="Kapat">✕</button>
+    </div>
+    <div id="sheetBody"></div>
+    <div class="sheet-actions" id="sheetActions"></div>
+  </div>
+</div>
+
+<div class="overlay" id="historyOverlay">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <h2 id="histTitle">Geçmiş Oyunlar</h2>
+        <p id="histSubtitle">Tamamlanmış oyunlar</p>
+      </div>
+      <button class="icon-btn" id="closeHistoryBtn" aria-label="Kapat">✕</button>
+    </div>
+    <div id="histBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="calcOverlay">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <h2>Tabela</h2>
+        <p id="calcSubtitle">8 parti · ham puan + ceza</p>
+      </div>
+      <button class="icon-btn" id="closeCalcBtn" aria-label="Kapat">✕</button>
+    </div>
+    <div id="calcBody"></div>
+  </div>
+</div>
+
+<div class="confirm-overlay" id="calcNumOverlay">
+  <div class="confirm-card">
+    <h3 id="calcNumTitle"></h3>
+    <div id="calcNumBody"></div>
+    <div class="sheet-actions" id="calcNumActions"></div>
+  </div>
+</div>
+
+<div class="confirm-overlay" id="actionOverlay">
+  <div class="confirm-card">
+    <h3>Oyun Menüsü</h3>
+    <div class="stack-actions">
+      <button class="ghost-btn" id="finishGameBtn">Oyunu Sonlandır</button>
+      <button class="ghost-btn" id="deleteGameBtn">Oyunu Sil</button>
+      <button class="cta" id="cancelMenuBtn">Vazgeç</button>
+    </div>
+  </div>
+</div>
+
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-card">
+    <h3 id="confirmTitle">Emin misin?</h3>
+    <p id="confirmBody"></p>
+    <div class="sheet-actions">
+      <button class="ghost-btn" id="confirmCancelBtn">Vazgeç</button>
+      <button class="cta" id="confirmOkBtn">Onayla</button>
+    </div>
+  </div>
+</div>
+
+<div class="confirm-overlay" id="gameOverOverlay">
+  <div class="confirm-card" id="gameOverCard"></div>
+</div>
+
+<div class="confirm-overlay" id="targetOverlay">
+  <div class="confirm-card">
+    <h3>Bitiş Puanını Değiştir</h3>
+    <p>Oyun bu puana ulaşınca biter. Zaten geçilmiş bir puan seçersen oyun hemen sona erer.</p>
+    <div class="target-picker-row" id="targetPickerHost"></div>
+    <div class="sheet-actions">
+      <button class="ghost-btn" id="targetCancelBtn">Vazgeç</button>
+      <button class="cta" id="targetSaveBtn">Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var STORAGE_KEY = 'yuzbir-101-scoreboard-v1';
+  var POINTS = [4, 3, 2, 1];
+  var DEFAULT_TARGET_SCORE = 30;
+  var TARGET_MIN = 10;
+  var TARGET_MAX = 100;
+  var TARGET_STEP = 5;
+  var DEFAULT_ROSTER = [];
+
+  function uid(prefix) {
+    return prefix + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.games) && Array.isArray(parsed.roster)) {
+          parsed.games.forEach(function (g) {
+            if (typeof g.targetScore !== 'number') g.targetScore = DEFAULT_TARGET_SCORE;
+            if (!Array.isArray(g.events)) g.events = [];
+          });
+          return parsed;
+        }
+        if (parsed && Array.isArray(parsed.rounds)) {
+          var roster = DEFAULT_ROSTER.slice();
+          var games = [];
+          var activeId = null;
+          if (parsed.rounds.length) {
+            var g = {
+              id: uid('game'),
+              title: '',
+              participantIds: roster.map(function (p) { return p.id; }),
+              rounds: parsed.rounds,
+              targetScore: DEFAULT_TARGET_SCORE,
+              events: [],
+              status: 'active',
+              createdAt: Date.now(),
+              finishedAt: null,
+              result: null
+            };
+            games.push(g);
+            activeId = g.id;
+          }
+          return { roster: roster, games: games, activeGameId: activeId };
+        }
+      }
+    } catch (e) {}
+    return { roster: DEFAULT_ROSTER.slice(), games: [], activeGameId: null };
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  var state = loadState();
+
+  function playerName(pid) {
+    var p = state.roster.find(function (x) { return x.id === pid; });
+    return p ? p.name : '?';
+  }
+
+  function pcVarFor(pid) {
+    var idx = state.roster.findIndex(function (p) { return p.id === pid; });
+    return '--pc' + (idx >= 0 ? idx % 6 : 0);
+  }
+
+  function getActiveGame() {
+    return state.games.find(function (g) { return g.id === state.activeGameId && g.status === 'active'; }) || null;
+  }
+
+  function computeTotals(game, uptoIndex) {
+    var totals = {};
+    game.participantIds.forEach(function (pid) { totals[pid] = 0; });
+    var rounds = uptoIndex === undefined ? game.rounds : game.rounds.slice(0, uptoIndex);
+    rounds.forEach(function (round) {
+      round.order.forEach(function (pid, i) { totals[pid] += POINTS[i]; });
+    });
+    return totals;
+  }
+
+  function rankParticipants(game, totals) {
+    var arr = game.participantIds.map(function (pid, idx) { return { id: pid, total: totals[pid], idx: idx }; });
+    arr.sort(function (a, b) { if (b.total !== a.total) return b.total - a.total; return a.idx - b.idx; });
+    arr.forEach(function (row, i) {
+      if (i > 0 && row.total === arr[i - 1].total) row.rank = arr[i - 1].rank;
+      else row.rank = i + 1;
+    });
+    return arr;
+  }
+
+  function handsPlayed(game, pid) {
+    return game.rounds.filter(function (r) { return r.order.indexOf(pid) !== -1; }).length;
+  }
+
+  function playerHandPoints(game, pid) {
+    var pts = [];
+    game.rounds.forEach(function (round) {
+      var i = round.order.indexOf(pid);
+      if (i !== -1) pts.push(POINTS[i]);
+    });
+    return pts;
+  }
+
+  function avgPts(game, pid) {
+    var pts = playerHandPoints(game, pid);
+    if (!pts.length) return null;
+    return pts.reduce(function (a, b) { return a + b; }, 0) / pts.length;
+  }
+
+  function playerHandRanks(game, pid) {
+    var ranks = [];
+    game.rounds.forEach(function (round) {
+      var i = round.order.indexOf(pid);
+      if (i !== -1) ranks.push(i);
+    });
+    return ranks;
+  }
+
+  function streakBadge(game, pid) {
+    var ranks = playerHandRanks(game, pid);
+    if (ranks.length < 2) return null;
+    var last2 = ranks.slice(-2);
+    if (last2[0] === 0 && last2[1] === 0) return '🔥';
+    if (last2[0] === 3 && last2[1] === 3) return '🍆';
+    return null;
+  }
+
+  // ---------- komik olay tespiti (oyun içi bildirimler) ----------
+  var EVENT_MILESTONES = [5, 8, 12, 16, 20];
+
+  function trailingStreak(game, pid, rankIndex) {
+    var ranks = playerHandRanks(game, pid);
+    var n = 0;
+    for (var i = ranks.length - 1; i >= 0; i--) {
+      if (ranks[i] === rankIndex) n++; else break;
+    }
+    return n;
+  }
+
+  function countRankTotal(game, pid, rankIndex) {
+    var ranks = playerHandRanks(game, pid);
+    var c = 0;
+    ranks.forEach(function (r) { if (r === rankIndex) c++; });
+    return c;
+  }
+
+  function findRow(ranked, pid) {
+    for (var i = 0; i < ranked.length; i++) if (ranked[i].id === pid) return ranked[i];
+    return null;
+  }
+
+  function detectEvent(game) {
+    if (!game.rounds.length) return null;
+    var lastRound = game.rounds[game.rounds.length - 1];
+    var players = lastRound.order.slice();
+    var i, pid, name, streak, hp;
+
+    for (i = 0; i < players.length; i++) {
+      pid = players[i];
+      streak = trailingStreak(game, pid, 0);
+      if (streak >= 3) {
+        name = playerName(pid);
+        if (streak === 3) return '🔥 ' + name + ' bu oyunda 3 parti üst üste birinci oldu! Rakipler pes etmeli mi?';
+        if (streak === 4) return '🔥🔥 ' + name + ' 4. partisini de birincilikle kapattı. Bu artık şans değil, düzen!';
+        return '👑 ' + name + ' ' + streak + ' parti üst üste birinci! Masada ona artık "Şampiyon" denilmeli.';
+      }
+    }
+
+    for (i = 0; i < players.length; i++) {
+      pid = players[i];
+      streak = trailingStreak(game, pid, 3);
+      if (streak >= 3) {
+        name = playerName(pid);
+        if (streak === 3) return '😩 ' + name + ' 3 parti üst üste sonuncu oldu. Bir moladan sonra dönmesi önerilir.';
+        return '🪦 ' + name + ' ' + streak + ' partidir sonuncu. Artık "kaybetmek" onun için bir yaşam tarzı.';
+      }
+    }
+
+    for (i = 0; i < players.length; i++) {
+      pid = players[i];
+      hp = handsPlayed(game, pid);
+      if (EVENT_MILESTONES.indexOf(hp) !== -1 && countRankTotal(game, pid, 0) === 0) {
+        return '🥶 ' + playerName(pid) + ' ' + hp + ' partidir bir kere bile birinci olamadı. Bundan sonra lakabı "Kurutma Makinesi" olsun.';
+      }
+    }
+
+    for (i = 0; i < players.length; i++) {
+      pid = players[i];
+      hp = handsPlayed(game, pid);
+      if (EVENT_MILESTONES.indexOf(hp) !== -1 && countRankTotal(game, pid, 3) === 0) {
+        return '🛡️ ' + playerName(pid) + ' ' + hp + ' partidir hiç sonuncu olmadı. Bu masada dokunulmazlık zırhı var galiba.';
+      }
+    }
+
+    if (game.rounds.length >= 2) {
+      var beforeRanked = rankParticipants(game, computeTotals(game, game.rounds.length - 1));
+      var afterRanked = rankParticipants(game, computeTotals(game));
+      var beforeLastRank = beforeRanked[beforeRanked.length - 1].rank;
+      var afterLastRank = afterRanked[afterRanked.length - 1].rank;
+
+      for (i = 0; i < players.length; i++) {
+        pid = players[i];
+        var b = findRow(beforeRanked, pid);
+        var a = findRow(afterRanked, pid);
+        if (b && a && b.rank === beforeLastRank && a.rank === 1) {
+          return '🚀 ' + playerName(pid) + ' bir önceki partiye kadar sondaydı, bu partiden sonra zirvede! İşte moral bozmayana ödül.';
+        }
+      }
+
+      for (i = 0; i < players.length; i++) {
+        pid = players[i];
+        b = findRow(beforeRanked, pid);
+        a = findRow(afterRanked, pid);
+        if (b && a && b.rank === 1 && a.rank === afterLastRank) {
+          return '📉 ' + playerName(pid) + ' liderken bir partide sona düştü. Okey taşları bazen affetmiyor.';
+        }
+      }
+    }
+
+    var rankedNow = rankParticipants(game, computeTotals(game));
+    if (rankedNow.length >= 2 && rankedNow[0].total === rankedNow[1].total && rankedNow[0].total > 0) {
+      return '🤝 ' + playerName(rankedNow[0].id) + ' ve ' + playerName(rankedNow[1].id) + ' aynı puanla başı çekiyor. Kafa kafaya bir yarış var!';
+    }
+
+    if (game.rounds.length >= 2) {
+      var prevRound = game.rounds[game.rounds.length - 2];
+      if (prevRound.order.length === lastRound.order.length &&
+          prevRound.order.every(function (p, idx) { return p === lastRound.order[idx]; })) {
+        return '🔁 Bu partinin sıralaması bir önceki partiyle birebir aynı çıktı! Kader mi, taş dizilişi mi?';
+      }
+    }
+
+    var gapNow = rankedNow[0].total - rankedNow[rankedNow.length - 1].total;
+    var gapThreshold = Math.round(game.targetScore * 0.6);
+    if (game.rounds.length >= 2) {
+      var rankedBeforeGap = rankParticipants(game, computeTotals(game, game.rounds.length - 1));
+      var gapBefore = rankedBeforeGap[0].total - rankedBeforeGap[rankedBeforeGap.length - 1].total;
+      if (gapBefore < gapThreshold && gapNow >= gapThreshold) {
+        return '🌌 Lider ile son sıradaki arasında ' + gapNow + ' puan fark açıldı. ' + playerName(rankedNow[rankedNow.length - 1].id) + ' için mucize vakti geldi.';
+      }
+    }
+
+    var nearThreshold = Math.max(1, game.targetScore - 4);
+    if (rankedNow[0].total >= nearThreshold) {
+      var wasNear = false;
+      if (game.rounds.length >= 2) {
+        var rankedBeforeNear = rankParticipants(game, computeTotals(game, game.rounds.length - 1));
+        wasNear = rankedBeforeNear[0].total >= nearThreshold;
+      }
+      if (!wasNear) {
+        return '⏳ ' + playerName(rankedNow[0].id) + ' sadece birkaç puana bitiş çizgisine geldi! Herkes son hamlesini düşünsün.';
+      }
+    }
+
+    return null;
+  }
+
+  function trendLabel(game, pid) {
+    var pts = playerHandPoints(game, pid);
+    if (pts.length < 2) return { symbol: '—', cls: '', text: 'veri az' };
+    var n = Math.min(3, pts.length);
+    var recentSlice = pts.slice(-n);
+    var recent = recentSlice.reduce(function (a, b) { return a + b; }, 0) / n;
+    var overall = pts.reduce(function (a, b) { return a + b; }, 0) / pts.length;
+    var diff = recent - overall;
+    if (diff > 0.15) return { symbol: '▲', cls: 'up', text: 'yükselişte' };
+    if (diff < -0.15) return { symbol: '▼', cls: 'down', text: 'düşüşte' };
+    return { symbol: '▬', cls: '', text: 'stabil' };
+  }
+
+  function shuffleArray(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function roundToHundred(raw) {
+    var floors = raw.map(function (r) { return { pid: r.pid, floor: Math.floor(r.val), rem: r.val - Math.floor(r.val) }; });
+    var sum = floors.reduce(function (s, f) { return s + f.floor; }, 0);
+    var remainder = 100 - sum;
+    floors.sort(function (a, b) { return b.rem - a.rem; });
+    for (var i = 0; i < remainder && floors.length; i++) { floors[i % floors.length].floor++; }
+    var result = {};
+    floors.forEach(function (f) { result[f.pid] = f.floor; });
+    return result;
+  }
+
+  function simulateLeaderProbabilities(game) {
+    var participants = game.participantIds;
+    var totalsBase = computeTotals(game);
+    var N = 3000, cap = 300;
+    var wins = {};
+    participants.forEach(function (p) { wins[p] = 0; });
+
+    for (var t = 0; t < N; t++) {
+      var totals = {};
+      participants.forEach(function (p) { totals[p] = totalsBase[p]; });
+      var iter = 0;
+      while (iter < cap) {
+        iter++;
+        var leaderTotal = 0;
+        participants.forEach(function (p) { if (totals[p] > leaderTotal) leaderTotal = totals[p]; });
+        if (leaderTotal >= game.targetScore) break;
+        var playing = participants;
+        if (participants.length === 5) {
+          playing = shuffleArray(participants).slice(0, 4);
+        }
+        var order = shuffleArray(playing);
+        order.forEach(function (pid, i) { totals[pid] += POINTS[i]; });
+      }
+      var best = -Infinity;
+      participants.forEach(function (p) { if (totals[p] > best) best = totals[p]; });
+      var winners = participants.filter(function (p) { return totals[p] === best; });
+      winners.forEach(function (p) { wins[p] += 1 / winners.length; });
+    }
+
+    var raw = participants.map(function (p) { return { pid: p, val: wins[p] / N * 100 }; });
+    return roundToHundred(raw);
+  }
+
+  function finishGame(game) {
+    var totals = computeTotals(game);
+    var ranked = rankParticipants(game, totals);
+    var ids = ranked.map(function (r) { return r.id; });
+    var winners = ids.slice(0, 2);
+    var losers = ids.slice(-2);
+    var middle = game.participantIds.length === 5 ? ids[2] : null;
+    game.status = 'finished';
+    game.finishedAt = Date.now();
+    game.result = { winners: winners, losers: losers, middle: middle, finalTotals: totals };
+    if (state.activeGameId === game.id) state.activeGameId = null;
+    saveState();
+  }
+
+  function checkGameEnd(silent) {
+    var game = getActiveGame();
+    if (!game) return false;
+    var totals = computeTotals(game);
+    var max = 0;
+    game.participantIds.forEach(function (pid) { if (totals[pid] > max) max = totals[pid]; });
+    if (max >= game.targetScore) {
+      finishGame(game);
+      if (!silent) openGameOverOverlay(game);
+      return true;
+    }
+    return false;
+  }
+
+  // ---------- wheel picker (bitiş puanı seçimi) ----------
+  function buildWheelPicker(min, max, step, value, onChange) {
+    var itemH = 44;
+    var visible = 1;
+    var pad = itemH * Math.floor(visible / 2);
+    var values = [];
+    for (var v = min; v <= max; v += step) values.push(v);
+
+    var wrap = el('div', 'wheel-picker');
+    wrap.style.height = (itemH * visible) + 'px';
+    wrap.style.paddingTop = pad + 'px';
+    wrap.style.paddingBottom = pad + 'px';
+
+    var indicator = el('div', 'wheel-indicator');
+    indicator.style.top = pad + 'px';
+    indicator.style.height = itemH + 'px';
+    wrap.appendChild(indicator);
+
+    var track = el('div', 'wheel-track');
+    var itemEls = [];
+    values.forEach(function (v, idx) {
+      var item = el('div', 'wheel-item', String(v));
+      item.style.height = itemH + 'px';
+      item.addEventListener('click', function () {
+        wrap.scrollTo({ top: idx * itemH, behavior: 'smooth' });
+      });
+      itemEls.push(item);
+      track.appendChild(item);
+    });
+    wrap.appendChild(track);
+
+    function closestIndex() { return clamp(Math.round(wrap.scrollTop / itemH), 0, values.length - 1); }
+    function applySelected(idx) {
+      itemEls.forEach(function (it, i) { it.classList.toggle('selected', i === idx); });
+    }
+
+    var initIdx = values.indexOf(value);
+    if (initIdx === -1) initIdx = 0;
+    applySelected(initIdx);
+
+    var scrollTimer = null;
+    wrap.addEventListener('scroll', function () {
+      applySelected(closestIndex());
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        var finalIdx = closestIndex();
+        applySelected(finalIdx);
+        onChange(values[finalIdx]);
+      }, 120);
+    });
+
+    setTimeout(function () { wrap.scrollTop = initIdx * itemH; }, 0);
+
+    return wrap;
+  }
+
+  // ---------- setup screen state ----------
+  var setupTitleValue = '';
+  var setupNewPlayerValue = '';
+  var setupTargetScore = DEFAULT_TARGET_SCORE;
+  var setupSelected = new Set(state.roster.slice(0, 4).map(function (p) { return p.id; }));
+
+  function submitNewPlayer() {
+    var name = setupNewPlayerValue.trim();
+    if (!name) return;
+    var exists = state.roster.some(function (p) { return p.name.toLowerCase() === name.toLowerCase(); });
+    if (exists) { setupNewPlayerValue = ''; renderMain(); return; }
+    var p = { id: uid('p'), name: name };
+    state.roster.push(p);
+    if (setupSelected.size < 5) setupSelected.add(p.id);
+    setupNewPlayerValue = '';
+    saveState();
+    renderMain();
+  }
+
+  function buildSetupScreen() {
+    var wrap = el('div', 'stackgap');
+
+    var titleField = el('div', 'field');
+    titleField.appendChild(el('label', '', 'İddia <span style="font-weight:500;text-transform:none;letter-spacing:0;opacity:.75">(opsiyonel)</span>'));
+    var titleInput = document.createElement('input');
+    titleInput.type = 'text';
+    titleInput.className = 'text-input';
+    titleInput.placeholder = 'örn. Kadıköy İnegöl Express Köfte';
+    titleInput.value = setupTitleValue;
+    titleInput.maxLength = 80;
+    titleInput.addEventListener('input', function (e) { setupTitleValue = e.target.value; });
+    titleField.appendChild(titleInput);
+    wrap.appendChild(titleField);
+
+    var rosterField = el('div', 'field');
+    rosterField.appendChild(el('label', '', 'Oyuncular'));
+    var grid = el('div', 'roster-grid');
+    state.roster.forEach(function (p, idx) {
+      var selected = setupSelected.has(p.id);
+      var chip = el('button', 'roster-chip' + (selected ? ' selected' : ''));
+      chip.type = 'button';
+      var pcVar = '--pc' + (idx % 6);
+      chip.style.setProperty('--pc', 'var(' + pcVar + ')');
+      var dot = el('span', 'mini-dot');
+      dot.style.setProperty('--dc', 'var(' + pcVar + ')');
+      chip.appendChild(dot);
+      chip.appendChild(document.createTextNode(p.name));
+      if (selected) chip.appendChild(el('span', 'check', '✓'));
+      chip.addEventListener('click', function () {
+        if (selected) { setupSelected.delete(p.id); renderMain(); }
+        else { if (setupSelected.size >= 5) return; setupSelected.add(p.id); renderMain(); }
+      });
+      grid.appendChild(chip);
+    });
+    rosterField.appendChild(grid);
+
+    var addRow = el('div', 'add-player-row');
+    var addInput = document.createElement('input');
+    addInput.type = 'text';
+    addInput.className = 'text-input';
+    addInput.placeholder = 'Yeni oyuncu adı';
+    addInput.value = setupNewPlayerValue;
+    addInput.maxLength = 24;
+    addInput.addEventListener('input', function (e) { setupNewPlayerValue = e.target.value; });
+    addInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submitNewPlayer(); } });
+    var addBtn = el('button', 'ghost-btn', 'Ekle');
+    addBtn.type = 'button';
+    addBtn.addEventListener('click', submitNewPlayer);
+    addRow.appendChild(addInput);
+    addRow.appendChild(addBtn);
+    rosterField.appendChild(addRow);
+
+    var count = setupSelected.size;
+    var hint = el('div', 'selection-hint' + ((count === 4 || count === 5) ? ' ok' : ''),
+      count + '/5 oyuncu seçili · başlamak için 4 veya 5 seç');
+    rosterField.appendChild(hint);
+    wrap.appendChild(rosterField);
+
+    var targetField = el('div', 'field');
+    targetField.appendChild(el('label', '', 'Bitiş Puanı'));
+    var targetRow = el('div', 'target-picker-row');
+    targetRow.appendChild(buildWheelPicker(TARGET_MIN, TARGET_MAX, TARGET_STEP, setupTargetScore, function (v) {
+      setupTargetScore = v;
+    }));
+    targetRow.appendChild(el('span', 'target-picker-suffix', 'puana ulaşan biter oyunu'));
+    targetField.appendChild(targetRow);
+    wrap.appendChild(targetField);
+
+    var startBtn = el('button', 'cta', 'Oyunu Başlat');
+    startBtn.type = 'button';
+    startBtn.disabled = !(count === 4 || count === 5);
+    startBtn.addEventListener('click', function () {
+      if (!(setupSelected.size === 4 || setupSelected.size === 5)) return;
+      var g = {
+        id: uid('game'),
+        title: setupTitleValue.trim(),
+        participantIds: Array.from(setupSelected),
+        rounds: [],
+        targetScore: setupTargetScore,
+        events: [],
+        status: 'active',
+        createdAt: Date.now(),
+        finishedAt: null,
+        result: null
+      };
+      state.games.push(g);
+      state.activeGameId = g.id;
+      setupTitleValue = '';
+      setupNewPlayerValue = '';
+      saveState();
+      renderMain();
+    });
+    wrap.appendChild(startBtn);
+
+    return wrap;
+  }
+
+  // ---------- game screen ----------
+  function buildLbRow(game, row, probs, maxRank, minRank) {
+    var pid = row.id;
+    var pcVar = pcVarFor(pid);
+    var hands = handsPlayed(game, pid);
+    var avg = avgPts(game, pid);
+    var trend = trendLabel(game, pid);
+    var pct = probs[pid] !== undefined ? probs[pid] : 0;
+
+    var rowEl = el('div', 'lb-row');
+    rowEl.style.setProperty('--pc', 'var(' + pcVar + ')');
+
+    var top = el('div', 'lb-top');
+    var idBlock = el('div', 'lb-id');
+    idBlock.appendChild(el('span', 'rank-badge', String(row.rank)));
+    var dot = el('span', 'mini-dot');
+    dot.style.setProperty('--dc', 'var(' + pcVar + ')');
+    idBlock.appendChild(dot);
+    idBlock.appendChild(el('span', 'p-name', playerName(pid)));
+
+    var streak = streakBadge(game, pid);
+    if (streak) idBlock.appendChild(el('span', 'name-badge', streak));
+
+    if (maxRank > minRank && row.rank === maxRank) {
+      idBlock.appendChild(el('span', 'result-pill lose', 'dost'));
+    }
+
+    top.appendChild(idBlock);
+    top.appendChild(el('div', 'p-score', String(row.total)));
+    rowEl.appendChild(top);
+
+    var track = el('div', 'progress-track');
+    var fill = el('div', 'progress-fill');
+    fill.style.width = clamp(row.total / game.targetScore * 100, 0, 100) + '%';
+    fill.style.background = 'var(' + pcVar + ')';
+    track.appendChild(fill);
+    rowEl.appendChild(track);
+
+    var caps = el('div', 'stat-caps');
+    caps.appendChild(el('span', '', hands + ' parti'));
+    caps.appendChild(el('span', '', avg !== null ? 'ort. ' + avg.toFixed(1) : 'ort. —'));
+    caps.appendChild(el('span', 'trend ' + trend.cls, trend.symbol + ' ' + trend.text));
+    var probSpan = el('span', '', 'lider ihtimali <b>%' + pct + '</b>');
+    caps.appendChild(probSpan);
+    rowEl.appendChild(caps);
+
+    return rowEl;
+  }
+
+  function buildRoundsHistory(game) {
+    if (!game.rounds.length) {
+      return el('div', 'empty-state', 'Henüz parti oynanmadı.<br>İlk partiyi eklemek için yukarıdaki butona dokun.');
+    }
+    var list = el('div', 'history-list');
+    for (var i = game.rounds.length - 1; i >= 0; i--) {
+      var round = game.rounds[i];
+      var row = el('div', 'history-row');
+      row.appendChild(el('div', 'history-index', 'Parti ' + (i + 1)));
+      var order = el('div', 'history-order');
+      round.order.forEach(function (pid, j) {
+        var pcVar = pcVarFor(pid);
+        var badge = el('span', 'mini-badge');
+        var dot = el('span', 'mini-dot');
+        dot.style.setProperty('--dc', 'var(' + pcVar + ')');
+        badge.appendChild(dot);
+        badge.appendChild(document.createTextNode(playerName(pid)));
+        badge.appendChild(el('span', 'mini-pts', '+' + POINTS[j]));
+        order.appendChild(badge);
+      });
+      if (game.participantIds.length === 5) {
+        var sitout = game.participantIds.filter(function (pid) { return round.order.indexOf(pid) === -1; })[0];
+        if (sitout) {
+          var sb = el('span', 'mini-badge', 'oturdu: ' + playerName(sitout));
+          sb.style.opacity = '0.6';
+          order.appendChild(sb);
+        }
+      }
+      row.appendChild(order);
+      list.appendChild(row);
+    }
+    return list;
+  }
+
+  function buildGameScreen(game) {
+    var root = el('div', 'stackgap');
+    var totals = computeTotals(game);
+    var ranked = rankParticipants(game, totals);
+    var probs = simulateLeaderProbabilities(game);
+
+    var maxRank = ranked[ranked.length - 1].rank;
+    var minRank = ranked[0].rank;
+
+    var lbSection = el('div', 'block');
+    var eyebrow = el('div', 'eyebrow');
+    eyebrow.appendChild(document.createTextNode('Sıralama · '));
+    var targetBtn = el('button', 'target-inline-btn', game.targetScore + ' puanda biter ✎');
+    targetBtn.type = 'button';
+    targetBtn.addEventListener('click', function () { openTargetOverlay(game); });
+    eyebrow.appendChild(targetBtn);
+    lbSection.appendChild(eyebrow);
+    var list = el('div', 'lb-list');
+    ranked.forEach(function (row) { list.appendChild(buildLbRow(game, row, probs, maxRank, minRank)); });
+    lbSection.appendChild(list);
+    root.appendChild(lbSection);
+
+    var addBtn = el('button', 'cta', '+ Yeni Parti Ekle');
+    addBtn.type = 'button';
+    addBtn.addEventListener('click', function () { openRoundSheet(game); });
+    root.appendChild(addBtn);
+
+    var calcOpenBtn = el('button', 'ghost-btn', '🧮 Tabela');
+    calcOpenBtn.type = 'button';
+    calcOpenBtn.style.width = '100%';
+    calcOpenBtn.addEventListener('click', function () { openCalcOverlay(game); });
+    root.appendChild(calcOpenBtn);
+
+    var eventsSection = buildEventsSection(game);
+    if (eventsSection) root.appendChild(eventsSection);
+
+    var histSection = el('div', 'block');
+    histSection.appendChild(el('div', 'eyebrow', game.rounds.length ? game.rounds.length + ' parti oynandı' : 'Partiler'));
+    histSection.appendChild(buildRoundsHistory(game));
+    root.appendChild(histSection);
+
+    return root;
+  }
+
+  // ---------- cezalı hesaplayıcı popup (per-game scratch tool) ----------
+  var CALC_HANDS = 8;
+
+  function getCalc(game) {
+    if (!game.calculator) game.calculator = { scores: {}, penalties: {} };
+    game.participantIds.forEach(function (pid) {
+      if (!game.calculator.scores[pid]) game.calculator.scores[pid] = new Array(CALC_HANDS).fill(null);
+      if (!game.calculator.penalties[pid]) game.calculator.penalties[pid] = [];
+    });
+    return game.calculator;
+  }
+
+  function computeCalcTotals(game) {
+    var calc = getCalc(game);
+    var totals = {};
+    game.participantIds.forEach(function (pid) {
+      var scoreSum = calc.scores[pid].reduce(function (s, v) { return s + (typeof v === 'number' ? v : 0); }, 0);
+      var penSum = calc.penalties[pid].reduce(function (s, v) { return s + v; }, 0);
+      totals[pid] = scoreSum + penSum;
+    });
+    return totals;
+  }
+
+  function rankCalcAsc(game, totals) {
+    var arr = game.participantIds.map(function (pid, idx) { return { id: pid, total: totals[pid], idx: idx }; });
+    arr.sort(function (a, b) { if (a.total !== b.total) return a.total - b.total; return a.idx - b.idx; });
+    return arr;
+  }
+
+  function countCalcFilledHands(game) {
+    var calc = getCalc(game);
+    var count = 0;
+    for (var i = 0; i < CALC_HANDS; i++) {
+      var filled = game.participantIds.every(function (pid) {
+        var v = calc.scores[pid][i];
+        return v !== null && v !== undefined;
+      });
+      if (filled) count++;
+    }
+    return count;
+  }
+
+  function buildCalcCard(game, row, totals, leaderId, lastId, hasSpread) {
+    var pid = row.id;
+    var isLeader = pid === leaderId;
+    var isLast = hasSpread && pid === lastId;
+    var card = el('div', 'pcard' + (isLeader ? ' leader' : '') + (isLast ? ' last' : ''));
+
+    card.appendChild(el('div', 'pc-total', String(row.total)));
+
+    var nameLine = el('div', 'pc-name');
+    if (isLeader) nameLine.appendChild(document.createTextNode('🏆 '));
+    nameLine.appendChild(document.createTextNode(playerName(pid)));
+    card.appendChild(nameLine);
+
+    var deltaText = isLeader ? 'lider' : ('+' + Math.abs(row.total - totals[leaderId]));
+    card.appendChild(el('div', 'pc-delta', deltaText));
+
+    return card;
+  }
+
+  function buildCalcTotalsBoard(game) {
+    var totals = computeCalcTotals(game);
+    var ranked = rankCalcAsc(game, totals);
+    var leaderId = ranked[0].id;
+    var lastId = ranked[ranked.length - 1].id;
+    var hasSpread = ranked[0].total !== ranked[ranked.length - 1].total;
+    var board = el('div', 'penalty-board');
+    ranked.forEach(function (row) { board.appendChild(buildCalcCard(game, row, totals, leaderId, lastId, hasSpread)); });
+    return board;
+  }
+
+  function buildCalcPenaltiesPanel(game) {
+    var calc = getCalc(game);
+    var grid = el('div', 'pen-grid');
+    game.participantIds.forEach(function (pid) {
+      var col = el('div', 'pen-col');
+      col.appendChild(el('div', 'pen-col-label', playerName(pid)));
+      var chips = el('div', 'pen-chips');
+      calc.penalties[pid].forEach(function (val, idx) {
+        var chip = el('button', 'pen-chip', String(val));
+        chip.type = 'button';
+        chip.title = 'Silmek için dokun';
+        chip.addEventListener('click', function () {
+          calc.penalties[pid].splice(idx, 1);
+          saveState();
+          renderCalcOverlay(game);
+        });
+        chips.appendChild(chip);
+      });
+      var addBtn = el('button', 'pen-add', '+');
+      addBtn.type = 'button';
+      addBtn.addEventListener('click', function () { openCalcNum(game, { kind: 'penalty', pid: pid }); });
+      chips.appendChild(addBtn);
+      col.appendChild(chips);
+      grid.appendChild(col);
+    });
+    return grid;
+  }
+
+  function buildCalcHandGrid(game) {
+    var calc = getCalc(game);
+    var wrap = el('div', 'hand-table');
+    var currentRow = -1;
+    for (var h = 0; h < CALC_HANDS; h++) {
+      var rowHasEmpty = game.participantIds.some(function (pid) {
+        var v = calc.scores[pid][h];
+        return v === null || v === undefined;
+      });
+      if (rowHasEmpty) { currentRow = h; break; }
+    }
+    for (var i = 0; i < CALC_HANDS; i++) {
+      (function (i) {
+        var row = el('div', 'hand-row' + (i === currentRow ? ' current' : ''));
+        row.appendChild(el('div', 'hr-index', String(i + 1)));
+        game.participantIds.forEach(function (pid) {
+          var v = calc.scores[pid][i];
+          var empty = v === null || v === undefined;
+          var cell = el('button', 'hr-cell' + (empty ? ' empty' : '') + (!empty && v < 0 ? ' neg' : ''), empty ? '–' : String(v));
+          cell.type = 'button';
+          cell.addEventListener('click', function () { openCalcNum(game, { kind: 'hand', pid: pid, handIndex: i, existing: empty ? null : v }); });
+          row.appendChild(cell);
+        });
+        wrap.appendChild(row);
+      })(i);
+    }
+    return wrap;
+  }
+
+  function renderCalcOverlay(game) {
+    var body = document.getElementById('calcBody');
+    body.innerHTML = '';
+    document.getElementById('calcSubtitle').textContent = countCalcFilledHands(game) + '/' + CALC_HANDS + ' parti girildi · düşük puan önde';
+
+    var lbSection = el('div', 'block');
+    lbSection.appendChild(el('div', 'eyebrow', 'Toplam Puan'));
+    lbSection.appendChild(buildCalcTotalsBoard(game));
+    body.appendChild(lbSection);
+
+    var penSection = el('div', 'block');
+    penSection.appendChild(el('div', 'eyebrow', 'Cezalar'));
+    penSection.appendChild(buildCalcPenaltiesPanel(game));
+    body.appendChild(penSection);
+
+    var handSection = el('div', 'block');
+    handSection.appendChild(el('div', 'eyebrow', CALC_HANDS + ' Parti'));
+    handSection.appendChild(buildCalcHandGrid(game));
+    body.appendChild(handSection);
+  }
+
+  var calcOverlay = document.getElementById('calcOverlay');
+
+  function openCalcOverlay(game) {
+    getCalc(game);
+    renderCalcOverlay(game);
+    calcOverlay.classList.add('open');
+  }
+
+  document.getElementById('closeCalcBtn').addEventListener('click', function () { calcOverlay.classList.remove('open'); });
+  calcOverlay.addEventListener('click', function (e) { if (e.target === calcOverlay) calcOverlay.classList.remove('open'); });
+
+  // ---------- calcNumOverlay: single-number entry for the calculator ----------
+  var calcNumOverlay = document.getElementById('calcNumOverlay');
+  var calcNumTitleEl = document.getElementById('calcNumTitle');
+  var calcNumBody = document.getElementById('calcNumBody');
+  var calcNumActions = document.getElementById('calcNumActions');
+  var calcNumValue = '';
+
+  function openCalcNum(game, target) {
+    calcNumValue = target.kind === 'hand' && target.existing !== null ? String(target.existing) : '';
+
+    calcNumTitleEl.textContent = target.kind === 'hand'
+      ? ('Parti ' + (target.handIndex + 1) + ' · ' + playerName(target.pid))
+      : ('Ceza · ' + playerName(target.pid));
+
+    calcNumBody.innerHTML = '';
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.inputMode = 'numeric';
+    input.className = 'text-input numeric-input';
+    input.placeholder = '0';
+    input.value = calcNumValue;
+    input.addEventListener('input', function (e) {
+      var v = e.target.value;
+      if (/^-?[0-9]*$/.test(v)) { calcNumValue = v; }
+      else { e.target.value = calcNumValue; }
+    });
+    calcNumBody.appendChild(input);
+    setTimeout(function () { input.focus(); input.select(); }, 60);
+
+    calcNumActions.innerHTML = '';
+    var cancelBtn = el('button', 'ghost-btn', 'Vazgeç');
+    cancelBtn.type = 'button';
+    cancelBtn.addEventListener('click', function () { calcNumOverlay.classList.remove('open'); });
+    calcNumActions.appendChild(cancelBtn);
+
+    if (target.kind === 'hand' && target.existing !== null) {
+      var clearBtn = el('button', 'ghost-btn', 'Temizle');
+      clearBtn.type = 'button';
+      clearBtn.addEventListener('click', function () {
+        var calc = getCalc(game);
+        calc.scores[target.pid][target.handIndex] = null;
+        saveState();
+        calcNumOverlay.classList.remove('open');
+        renderCalcOverlay(game);
+      });
+      calcNumActions.appendChild(clearBtn);
+    }
+
+    var saveBtn = el('button', 'cta', target.kind === 'penalty' ? 'Ekle' : 'Kaydet');
+    saveBtn.type = 'button';
+    saveBtn.addEventListener('click', function () {
+      var raw = calcNumValue.trim();
+      if (raw === '' || raw === '-') return;
+      var v = parseInt(raw, 10);
+      if (isNaN(v)) return;
+      var calc = getCalc(game);
+      if (target.kind === 'penalty') calc.penalties[target.pid].push(v);
+      else calc.scores[target.pid][target.handIndex] = v;
+      saveState();
+      calcNumOverlay.classList.remove('open');
+      renderCalcOverlay(game);
+    });
+    calcNumActions.appendChild(saveBtn);
+
+    calcNumOverlay.classList.add('open');
+  }
+
+  calcNumOverlay.addEventListener('click', function (e) { if (e.target === calcNumOverlay) calcNumOverlay.classList.remove('open'); });
+
+  // ---------- target score edit overlay ----------
+  var targetOverlay = document.getElementById('targetOverlay');
+  var targetPickerHost = document.getElementById('targetPickerHost');
+  var pendingTargetValue = DEFAULT_TARGET_SCORE;
+
+  function openTargetOverlay(game) {
+    pendingTargetValue = game.targetScore;
+    targetPickerHost.innerHTML = '';
+    targetPickerHost.appendChild(buildWheelPicker(TARGET_MIN, TARGET_MAX, TARGET_STEP, game.targetScore, function (v) {
+      pendingTargetValue = v;
+    }));
+    targetPickerHost.appendChild(el('span', 'target-picker-suffix', 'puana ulaşan biter oyunu'));
+    targetOverlay.classList.add('open');
+  }
+
+  document.getElementById('targetCancelBtn').addEventListener('click', function () { targetOverlay.classList.remove('open'); });
+  targetOverlay.addEventListener('click', function (e) { if (e.target === targetOverlay) targetOverlay.classList.remove('open'); });
+
+  document.getElementById('targetSaveBtn').addEventListener('click', function () {
+    var game = getActiveGame();
+    targetOverlay.classList.remove('open');
+    if (!game) return;
+    game.targetScore = pendingTargetValue;
+    saveState();
+    var finished = checkGameEnd();
+    if (!finished) renderMain();
+  });
+
+  // ---------- olay günlüğü (komik oyun içi bildirimler, kalıcı liste) ----------
+  var eventsExpanded = false;
+
+  function buildEventsSection(game) {
+    var events = game.events || [];
+    if (!events.length) return null;
+    var ordered = events.slice().reverse();
+    var shown = eventsExpanded ? ordered : ordered.slice(0, 4);
+
+    var section = el('div', 'block');
+    section.appendChild(el('div', 'eyebrow', 'Olaylar'));
+    var list = el('div', 'event-log-list');
+    shown.forEach(function (ev) {
+      var row = el('div', 'event-log-row');
+      row.textContent = ev.text;
+      list.appendChild(row);
+    });
+    section.appendChild(list);
+
+    if (ordered.length > 4) {
+      var moreBtn = el('button', 'ghost-btn', eventsExpanded ? 'Daha az göster' : 'Daha fazla görüntüle (' + (ordered.length - 4) + ')');
+      moreBtn.type = 'button';
+      moreBtn.style.width = '100%';
+      moreBtn.addEventListener('click', function () { eventsExpanded = !eventsExpanded; renderMain(); });
+      section.appendChild(moreBtn);
+    }
+
+    return section;
+  }
+
+  function renderMain() {
+    var container = document.getElementById('mainArea');
+    container.innerHTML = '';
+    var game = getActiveGame();
+    document.getElementById('menuBtn').style.display = game ? '' : 'none';
+    var subtitleEl = document.getElementById('headerSubtitle');
+    if (game) subtitleEl.textContent = game.title ? game.title : 'İsimsiz Oyun';
+    else subtitleEl.textContent = 'Yeni Oyun Oluştur';
+
+    container.appendChild(game ? buildGameScreen(game) : buildSetupScreen());
+  }
+
+  // ---------- round entry sheet ----------
+  var overlay = document.getElementById('overlay');
+  var sheetTitleEl = document.getElementById('sheetTitle');
+  var sheetSubtitleEl = document.getElementById('sheetSubtitle');
+  var sheetBody = document.getElementById('sheetBody');
+  var sheetActions = document.getElementById('sheetActions');
+
+  var currentSheetGame = null;
+  var sheetMode = 'rank';
+  var pendingSitPlaying = [];
+  var pendingOrder = [];
+
+  function openRoundSheet(game) {
+    currentSheetGame = game;
+    pendingOrder = [];
+    if (game.participantIds.length === 5) {
+      pendingSitPlaying = [];
+      sheetMode = 'sitout';
+    } else {
+      pendingSitPlaying = game.participantIds.slice();
+      sheetMode = 'rank';
+    }
+    renderSheet();
+    overlay.classList.add('open');
+  }
+
+  function closeSheet() {
+    overlay.classList.remove('open');
+    currentSheetGame = null;
+    pendingOrder = [];
+    pendingSitPlaying = [];
+  }
+
+  function renderSheet() {
+    if (sheetMode === 'sitout') renderSitoutStep();
+    else renderRankStep();
+  }
+
+  function renderSitoutStep() {
+    sheetTitleEl.textContent = 'Bu Partiyi Kimler Oynuyor?';
+    sheetSubtitleEl.textContent = '4 oyuncu seç, 1 kişi bu partide oturur';
+    sheetBody.innerHTML = '';
+
+    var grid = el('div', 'chip-grid');
+    currentSheetGame.participantIds.forEach(function (pid) {
+      var selected = pendingSitPlaying.indexOf(pid) !== -1;
+      var pcVar = pcVarFor(pid);
+      var chip = el('button', 'chip');
+      chip.type = 'button';
+      chip.style.setProperty('--pc', 'var(' + pcVar + ')');
+      if (!selected) chip.style.opacity = '0.5';
+      var dot = el('span', 'mini-dot');
+      dot.style.setProperty('--dc', 'var(' + pcVar + ')');
+      chip.appendChild(dot);
+      chip.appendChild(document.createTextNode(playerName(pid)));
+      if (selected) chip.appendChild(el('span', '', ' ✓'));
+      chip.addEventListener('click', function () {
+        if (selected) { pendingSitPlaying = pendingSitPlaying.filter(function (x) { return x !== pid; }); renderSheet(); }
+        else { if (pendingSitPlaying.length < 4) { pendingSitPlaying.push(pid); renderSheet(); } }
+      });
+      grid.appendChild(chip);
+    });
+    sheetBody.appendChild(grid);
+
+    var sitout = currentSheetGame.participantIds.filter(function (pid) { return pendingSitPlaying.indexOf(pid) === -1; });
+    var hintText = sitout.length === 1 ? ('Oturuyor: ' + playerName(sitout[0])) : (pendingSitPlaying.length + '/4 seçildi');
+    sheetBody.appendChild(el('div', 'sitout-hint', hintText));
+
+    sheetActions.innerHTML = '';
+    var cancelBtn = el('button', 'ghost-btn', 'Vazgeç');
+    cancelBtn.type = 'button';
+    cancelBtn.addEventListener('click', closeSheet);
+    var nextBtn = el('button', 'cta', 'Devam Et');
+    nextBtn.type = 'button';
+    nextBtn.disabled = pendingSitPlaying.length !== 4;
+    nextBtn.addEventListener('click', function () {
+      if (pendingSitPlaying.length !== 4) return;
+      sheetMode = 'rank';
+      renderSheet();
+    });
+    sheetActions.appendChild(cancelBtn);
+    sheetActions.appendChild(nextBtn);
+  }
+
+  function renderRankStep() {
+    sheetTitleEl.textContent = 'Partiyi Sırala';
+    sheetSubtitleEl.textContent = 'Bitiş sırasına göre oyunculara dokun';
+    sheetBody.innerHTML = '';
+
+    var slots = el('div', 'order-slots');
+    for (var i = 0; i < 4; i++) {
+      var pid = pendingOrder[i];
+      var slot = el('div', 'slot' + (pid ? ' filled' : ''));
+      if (pid) {
+        slot.style.setProperty('--pc', 'var(' + pcVarFor(pid) + ')');
+        slot.appendChild(el('div', 'slot-rank', (i + 1) + '.'));
+        slot.appendChild(el('div', 'slot-name', playerName(pid)));
+        slot.appendChild(el('div', 'slot-pts', '+' + POINTS[i]));
+      } else {
+        slot.appendChild(el('div', 'slot-rank', (i + 1) + '.'));
+        slot.appendChild(el('div', 'slot-name', '—'));
+      }
+      slots.appendChild(slot);
+    }
+    sheetBody.appendChild(slots);
+
+    var grid = el('div', 'chip-grid');
+    pendingSitPlaying.forEach(function (pid) {
+      var used = pendingOrder.indexOf(pid) !== -1;
+      var pcVar = pcVarFor(pid);
+      var chip = el('button', 'chip');
+      chip.type = 'button';
+      chip.style.setProperty('--pc', 'var(' + pcVar + ')');
+      var dot = el('span', 'mini-dot');
+      dot.style.setProperty('--dc', 'var(' + pcVar + ')');
+      chip.appendChild(dot);
+      chip.appendChild(document.createTextNode(playerName(pid)));
+      if (used) {
+        chip.disabled = true;
+      } else {
+        chip.addEventListener('click', function () {
+          if (pendingOrder.length < 4) { pendingOrder.push(pid); renderSheet(); }
+        });
+      }
+      grid.appendChild(chip);
+    });
+    sheetBody.appendChild(grid);
+
+    sheetActions.innerHTML = '';
+    if (currentSheetGame.participantIds.length === 5) {
+      var backBtn = el('button', 'ghost-btn', '← Oyuncular');
+      backBtn.type = 'button';
+      backBtn.addEventListener('click', function () { sheetMode = 'sitout'; renderSheet(); });
+      sheetActions.appendChild(backBtn);
+    }
+    var undoBtn = el('button', 'ghost-btn', 'Geri Al');
+    undoBtn.type = 'button';
+    undoBtn.addEventListener('click', function () { pendingOrder.pop(); renderSheet(); });
+    sheetActions.appendChild(undoBtn);
+
+    var confirmBtn = el('button', 'cta', 'Partiyi Kaydet');
+    confirmBtn.type = 'button';
+    confirmBtn.disabled = pendingOrder.length !== 4;
+    confirmBtn.addEventListener('click', saveRound);
+    sheetActions.appendChild(confirmBtn);
+  }
+
+  function saveRound() {
+    if (pendingOrder.length !== 4) return;
+    var game = currentSheetGame;
+    game.rounds.push({ order: pendingOrder.slice() });
+    var evt = detectEvent(game);
+    if (evt) {
+      if (!game.events) game.events = [];
+      game.events.push({ id: uid('evt'), text: evt });
+    }
+    saveState();
+    closeSheet();
+    var finished = checkGameEnd();
+    if (!finished) renderMain();
+  }
+
+  document.getElementById('closeSheetBtn').addEventListener('click', closeSheet);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeSheet(); });
+
+  // ---------- game-over overlay ----------
+  function openGameOverOverlay(game) {
+    var card = document.getElementById('gameOverCard');
+    card.innerHTML = '';
+    card.appendChild(el('h3', '', 'Oyun Bitti!'));
+    if (game.title) card.appendChild(el('p', 'iddia', 'İddia: ' + game.title));
+
+    var ranked = rankParticipants(game, game.result.finalTotals);
+    var banner = el('div', 'result-banner');
+    ranked.forEach(function (row) {
+      var line = el('div', 'rb-row');
+      line.appendChild(el('span', '', playerName(row.id) + ' — ' + row.total));
+      var pillCls = game.result.winners.indexOf(row.id) !== -1 ? 'win' : (game.result.losers.indexOf(row.id) !== -1 ? 'lose' : 'mid');
+      var pillText = pillCls === 'win' ? 'Kazandı' : (pillCls === 'lose' ? 'Kaybetti' : 'Orta');
+      line.appendChild(el('span', 'result-pill ' + pillCls, pillText));
+      banner.appendChild(line);
+    });
+    card.appendChild(banner);
+
+    var closeBtn = el('button', 'cta', 'Yeni Oyun Başlat');
+    closeBtn.type = 'button';
+    closeBtn.addEventListener('click', function () {
+      document.getElementById('gameOverOverlay').classList.remove('open');
+      renderMain();
+    });
+    card.appendChild(closeBtn);
+
+    renderMain();
+    document.getElementById('gameOverOverlay').classList.add('open');
+  }
+
+  document.getElementById('gameOverOverlay').addEventListener('click', function (e) {
+    if (e.target === this) { this.classList.remove('open'); renderMain(); }
+  });
+
+  // ---------- menu / confirm overlays ----------
+  var actionOverlay = document.getElementById('actionOverlay');
+  document.getElementById('menuBtn').addEventListener('click', function () { actionOverlay.classList.add('open'); });
+  document.getElementById('cancelMenuBtn').addEventListener('click', function () { actionOverlay.classList.remove('open'); });
+  actionOverlay.addEventListener('click', function (e) { if (e.target === actionOverlay) actionOverlay.classList.remove('open'); });
+
+  var confirmOkHandler = null;
+  function openConfirm(opts) {
+    document.getElementById('confirmTitle').textContent = opts.title;
+    document.getElementById('confirmBody').textContent = opts.body;
+    var okBtn = document.getElementById('confirmOkBtn');
+    okBtn.textContent = opts.okLabel || 'Onayla';
+    okBtn.className = 'cta' + (opts.danger ? ' danger' : '');
+    confirmOkHandler = opts.onConfirm;
+    document.getElementById('confirmOverlay').classList.add('open');
+  }
+
+  document.getElementById('confirmOkBtn').addEventListener('click', function () {
+    var h = confirmOkHandler;
+    document.getElementById('confirmOverlay').classList.remove('open');
+    confirmOkHandler = null;
+    if (h) h();
+  });
+  document.getElementById('confirmCancelBtn').addEventListener('click', function () {
+    document.getElementById('confirmOverlay').classList.remove('open');
+    confirmOkHandler = null;
+  });
+
+  document.getElementById('finishGameBtn').addEventListener('click', function () {
+    actionOverlay.classList.remove('open');
+    openConfirm({
+      title: 'Oyunu sonlandır?',
+      body: 'Oyun şu anki skorlarla bitirilecek ve geçmişe kaydedilecek.',
+      okLabel: 'Sonlandır',
+      onConfirm: function () {
+        var g = getActiveGame();
+        if (g) { finishGame(g); openGameOverOverlay(g); } else { renderMain(); }
+      }
+    });
+  });
+
+  document.getElementById('deleteGameBtn').addEventListener('click', function () {
+    actionOverlay.classList.remove('open');
+    openConfirm({
+      title: 'Oyunu sil?',
+      body: 'Bu oyun ve tüm elleri kalıcı olarak silinecek. Bu işlem geri alınamaz.',
+      okLabel: 'Sil',
+      danger: true,
+      onConfirm: function () {
+        var g = getActiveGame();
+        if (g) {
+          state.games = state.games.filter(function (x) { return x.id !== g.id; });
+          state.activeGameId = null;
+          saveState();
+        }
+        renderMain();
+      }
+    });
+  });
+
+  // ---------- history overlay ----------
+  var historyOverlay = document.getElementById('historyOverlay');
+  var histBody = document.getElementById('histBody');
+  var historyView = { mode: 'list', gameId: null };
+
+  document.getElementById('historyBtn').addEventListener('click', function () {
+    historyView = { mode: 'list', gameId: null };
+    renderHistoryOverlay();
+    historyOverlay.classList.add('open');
+  });
+  document.getElementById('closeHistoryBtn').addEventListener('click', function () { historyOverlay.classList.remove('open'); });
+  historyOverlay.addEventListener('click', function (e) { if (e.target === historyOverlay) historyOverlay.classList.remove('open'); });
+
+  function renderHistoryOverlay() {
+    histBody.innerHTML = '';
+    var finished = state.games.filter(function (g) { return g.status === 'finished'; }).sort(function (a, b) { return b.finishedAt - a.finishedAt; });
+
+    if (historyView.mode === 'list') {
+      document.getElementById('histTitle').textContent = 'Geçmiş Oyunlar';
+      document.getElementById('histSubtitle').textContent = finished.length + ' tamamlanmış oyun';
+      if (!finished.length) {
+        histBody.appendChild(el('div', 'empty-state', 'Henüz tamamlanmış oyun yok.'));
+        return;
+      }
+      var list = el('div', 'game-list');
+      finished.forEach(function (g) {
+        var item = el('div', 'game-item');
+        item.appendChild(el('div', 'gi-title', g.title || 'İsimsiz Oyun'));
+        var dateStr = new Date(g.finishedAt).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' });
+        var winnersNames = g.result.winners.map(playerName).join(', ');
+        item.appendChild(el('div', 'gi-meta', dateStr + ' · ' + g.participantIds.length + ' oyuncu · Kazanan: ' + winnersNames));
+        item.addEventListener('click', function () { historyView = { mode: 'detail', gameId: g.id }; renderHistoryOverlay(); });
+        list.appendChild(item);
+      });
+      histBody.appendChild(list);
+    } else {
+      var game = state.games.find(function (g) { return g.id === historyView.gameId; });
+      if (!game) { historyView = { mode: 'list', gameId: null }; renderHistoryOverlay(); return; }
+
+      document.getElementById('histTitle').textContent = game.title || 'İsimsiz Oyun';
+      document.getElementById('histSubtitle').textContent = new Date(game.finishedAt).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+      var back = el('button', 'ghost-btn', '← Oyunlara Dön');
+      back.type = 'button';
+      back.addEventListener('click', function () { historyView = { mode: 'list', gameId: null }; renderHistoryOverlay(); });
+      histBody.appendChild(back);
+
+      var ranked = rankParticipants(game, game.result.finalTotals);
+      var banner = el('div', 'result-banner');
+      ranked.forEach(function (row) {
+        var line = el('div', 'rb-row');
+        var hands = handsPlayed(game, row.id);
+        var avg = avgPts(game, row.id);
+        line.appendChild(el('span', '', playerName(row.id) + ' — ' + row.total + ' puan · ' + hands + ' parti · ort. ' + (avg !== null ? avg.toFixed(1) : '—')));
+        var pillCls = game.result.winners.indexOf(row.id) !== -1 ? 'win' : (game.result.losers.indexOf(row.id) !== -1 ? 'lose' : 'mid');
+        var pillText = pillCls === 'win' ? 'Kazandı' : (pillCls === 'lose' ? 'Kaybetti' : 'Orta');
+        line.appendChild(el('span', 'result-pill ' + pillCls, pillText));
+        banner.appendChild(line);
+      });
+      histBody.appendChild(banner);
+
+      histBody.appendChild(el('div', 'eyebrow', game.rounds.length + ' parti oynandı'));
+      histBody.appendChild(buildRoundsHistory(game));
+    }
+  }
+
+  checkGameEnd(true);
+  renderMain();
+})();
+</script>
+</body>
+</html>
