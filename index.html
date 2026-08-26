@@ -837,15 +837,28 @@
   </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-database-compat.js"></script>
 <script>
 (function () {
-  var STORAGE_KEY = 'yuzbir-101-scoreboard-v1';
   var POINTS = [4, 3, 2, 1];
   var DEFAULT_TARGET_SCORE = 30;
   var TARGET_MIN = 10;
   var TARGET_MAX = 100;
   var TARGET_STEP = 5;
   var DEFAULT_ROSTER = [];
+
+  var firebaseConfig = {
+    apiKey: "AIzaSyDrnBlY6QGan-00q8eWgGjEwQCBNa14pE8",
+    authDomain: "titrekselcuk.firebaseapp.com",
+    databaseURL: "https://titrekselcuk-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "titrekselcuk",
+    storageBucket: "titrekselcuk.firebasestorage.app",
+    messagingSenderId: "713959928285",
+    appId: "1:713959928285:web:2fdf602dcb49db84b10634"
+  };
+  firebase.initializeApp(firebaseConfig);
+  var dbRef = firebase.database().ref('scoreboard');
 
   function uid(prefix) {
     return prefix + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -860,50 +873,13 @@
     return e;
   }
 
-  function loadState() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.games) && Array.isArray(parsed.roster)) {
-          parsed.games.forEach(function (g) {
-            if (typeof g.targetScore !== 'number') g.targetScore = DEFAULT_TARGET_SCORE;
-            if (!Array.isArray(g.events)) g.events = [];
-          });
-          return parsed;
-        }
-        if (parsed && Array.isArray(parsed.rounds)) {
-          var roster = DEFAULT_ROSTER.slice();
-          var games = [];
-          var activeId = null;
-          if (parsed.rounds.length) {
-            var g = {
-              id: uid('game'),
-              title: '',
-              participantIds: roster.map(function (p) { return p.id; }),
-              rounds: parsed.rounds,
-              targetScore: DEFAULT_TARGET_SCORE,
-              events: [],
-              status: 'active',
-              createdAt: Date.now(),
-              finishedAt: null,
-              result: null
-            };
-            games.push(g);
-            activeId = g.id;
-          }
-          return { roster: roster, games: games, activeGameId: activeId };
-        }
-      }
-    } catch (e) {}
-    return { roster: DEFAULT_ROSTER.slice(), games: [], activeGameId: null };
-  }
+  function emptyState() { return { roster: DEFAULT_ROSTER.slice(), games: [], activeGameId: null }; }
 
   function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    dbRef.set(state);
   }
 
-  var state = loadState();
+  var state = emptyState();
 
   function playerName(pid) {
     var p = state.roster.find(function (x) { return x.id === pid; });
@@ -2126,8 +2102,28 @@
     }
   }
 
-  checkGameEnd(true);
-  renderMain();
+  document.getElementById('mainArea').innerHTML = '<div class="empty-state">Yükleniyor…</div>';
+
+  dbRef.on('value', function (snapshot) {
+    // Firebase RTDB prunes null values and empty arrays entirely on write, so an
+    // empty `games`/`roster`/`rounds` list comes back as a MISSING key, not `[]` —
+    // each field must be defaulted independently rather than validated as a whole.
+    var val = snapshot.val() || {};
+    state = {
+      roster: Array.isArray(val.roster) ? val.roster : [],
+      games: Array.isArray(val.games) ? val.games : [],
+      activeGameId: val.activeGameId || null
+    };
+    state.games.forEach(function (g) {
+      if (typeof g.targetScore !== 'number') g.targetScore = DEFAULT_TARGET_SCORE;
+      if (!Array.isArray(g.events)) g.events = [];
+      if (!Array.isArray(g.rounds)) g.rounds = [];
+    });
+    checkGameEnd(true);
+    renderMain();
+  }, function (err) {
+    document.getElementById('mainArea').innerHTML = '<div class="empty-state">Bağlantı hatası: ' + err.message + '<br>Sayfayı yenilemeyi dene.</div>';
+  });
 })();
 </script>
 </body>
