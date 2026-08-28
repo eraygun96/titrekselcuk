@@ -143,6 +143,8 @@
     max-width: 240px;
   }
 
+  .header-title-logo { display: block; height: 46px; width: auto; }
+
   .header-icons { display: flex; gap: 8px; flex: none; }
 
   .icon-btn {
@@ -165,11 +167,24 @@
   .header-character {
     position: absolute;
     right: 96px;
-    bottom: -16px;
-    height: 84px;
+    bottom: 0;
+    height: 74px;
     width: auto;
-    pointer-events: none;
+    cursor: pointer;
+    transform-origin: bottom center;
     filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+  }
+
+  .header-character.shake { animation: titrek-shake 0.5s ease; }
+
+  @keyframes titrek-shake {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    15% { transform: translateX(-3px) rotate(-6deg); }
+    30% { transform: translateX(3px) rotate(6deg); }
+    45% { transform: translateX(-3px) rotate(-5deg); }
+    60% { transform: translateX(3px) rotate(4deg); }
+    75% { transform: translateX(-2px) rotate(-3deg); }
+    90% { transform: translateX(2px) rotate(2deg); }
   }
 
   .header-banner {
@@ -761,7 +776,7 @@
 <div class="wrap">
   <header>
     <div class="header-row">
-      <h1>101<span id="headerSubtitle">Skor Tahtası</span></h1>
+      <h1><img class="header-title-logo" src="assets/title-logo.png" alt="Titrek Selçuk"><span id="headerSubtitle">Skor Tahtası</span></h1>
       <div class="header-icons">
         <button class="icon-btn" id="historyBtn" title="Geçmiş oyunlar" aria-label="Geçmiş oyunlar">🕘</button>
         <button class="icon-btn" id="menuBtn" title="Oyun menüsü" aria-label="Oyun menüsü" style="display:none">⋯</button>
@@ -2093,6 +2108,17 @@
         renderMain();
       }
     });
+  });
+
+  // ---------- header character (titrek animasyonu) ----------
+  document.getElementById('gameCharacter').addEventListener('click', function () {
+    var el = this;
+    el.classList.remove('shake');
+    void el.offsetWidth; // reflow, so the animation can restart on repeated clicks
+    el.classList.add('shake');
+  });
+  document.getElementById('gameCharacter').addEventListener('animationend', function () {
+    this.classList.remove('shake');
   });
 
   // ---------- history overlay ----------
