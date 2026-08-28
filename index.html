@@ -776,7 +776,7 @@
 <div class="wrap">
   <header>
     <div class="header-row">
-      <h1><img class="header-title-logo" src="assets/title-logo.png" alt="Titrek Selçuk"><span id="headerSubtitle">Skor Tahtası</span></h1>
+      <h1><span id="headerTitleText">101</span><img id="titleLogo" class="header-title-logo" src="assets/title-logo.png" alt="Titrek Selçuk" style="display:none"><span id="headerSubtitle">Skor Tahtası</span></h1>
       <div class="header-icons">
         <button class="icon-btn" id="historyBtn" title="Geçmiş oyunlar" aria-label="Geçmiş oyunlar">🕘</button>
         <button class="icon-btn" id="menuBtn" title="Oyun menüsü" aria-label="Oyun menüsü" style="display:none">⋯</button>
@@ -1840,6 +1840,8 @@
 
     document.getElementById('gameCharacter').style.display = game ? '' : 'none';
     document.getElementById('setupBanner').style.display = game ? 'none' : '';
+    document.getElementById('titleLogo').style.display = game ? '' : 'none';
+    document.getElementById('headerTitleText').style.display = game ? 'none' : '';
 
     container.appendChild(game ? buildGameScreen(game) : buildSetupScreen());
   }
