@@ -162,6 +162,24 @@
 
   .icon-btn:active { background: rgba(238,244,240,0.18); }
 
+  .header-character {
+    position: absolute;
+    right: 96px;
+    bottom: -16px;
+    height: 84px;
+    width: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+  }
+
+  .header-banner {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+  }
+
   main {
     flex: 1;
     padding: 18px 16px 0;
@@ -748,7 +766,9 @@
         <button class="icon-btn" id="historyBtn" title="Geçmiş oyunlar" aria-label="Geçmiş oyunlar">🕘</button>
         <button class="icon-btn" id="menuBtn" title="Oyun menüsü" aria-label="Oyun menüsü" style="display:none">⋯</button>
       </div>
+      <img id="gameCharacter" class="header-character" src="assets/character.png" alt="" style="display:none">
     </div>
+    <img id="setupBanner" class="header-banner" src="assets/banner.jpg" alt="Titrek Selçuk — 101 Okey Uygulaması" style="display:none">
   </header>
 
   <main id="mainArea"></main>
@@ -1802,6 +1822,9 @@
     var subtitleEl = document.getElementById('headerSubtitle');
     if (game) subtitleEl.textContent = game.title ? game.title : 'İsimsiz Oyun';
     else subtitleEl.textContent = 'Yeni Oyun Oluştur';
+
+    document.getElementById('gameCharacter').style.display = game ? '' : 'none';
+    document.getElementById('setupBanner').style.display = game ? 'none' : '';
 
     container.appendChild(game ? buildGameScreen(game) : buildSetupScreen());
   }
