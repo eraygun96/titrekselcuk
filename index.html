@@ -1349,6 +1349,28 @@
     });
     wrap.appendChild(startBtn);
 
+    var activeGames = state.games.filter(function (g) { return g.status === 'active'; });
+    if (activeGames.length) {
+      var activeField = el('div', 'field');
+      activeField.appendChild(el('label', '', 'Devam Eden Oyunlar'));
+      var activeList = el('div', 'game-list');
+      activeGames.forEach(function (g) {
+        var totals = computeTotals(g);
+        var summary = g.participantIds.map(function (pid) { return playerName(pid) + ' ' + totals[pid]; }).join(' · ');
+        var item = el('div', 'game-item');
+        item.appendChild(el('div', 'gi-title', g.title || 'İsimsiz Oyun'));
+        item.appendChild(el('div', 'gi-meta', summary));
+        item.addEventListener('click', function () {
+          state.activeGameId = g.id;
+          saveState();
+          renderMain();
+        });
+        activeList.appendChild(item);
+      });
+      activeField.appendChild(activeList);
+      wrap.appendChild(activeField);
+    }
+
     return wrap;
   }
 
