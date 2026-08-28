@@ -806,6 +806,7 @@
   <div class="confirm-card">
     <h3>Oyun Menüsü</h3>
     <div class="stack-actions">
+      <button class="ghost-btn" id="backToMenuBtn">Ana Menüye Dön</button>
       <button class="ghost-btn" id="finishGameBtn">Oyunu Sonlandır</button>
       <button class="ghost-btn" id="deleteGameBtn">Oyunu Sil</button>
       <button class="cta" id="cancelMenuBtn">Vazgeç</button>
@@ -1342,6 +1343,7 @@
       };
       state.games.push(g);
       state.activeGameId = g.id;
+      forceSetupView = false;
       setupTitleValue = '';
       setupNewPlayerValue = '';
       saveState();
@@ -1362,6 +1364,7 @@
         item.appendChild(el('div', 'gi-meta', summary));
         item.addEventListener('click', function () {
           state.activeGameId = g.id;
+      forceSetupView = false;
           saveState();
           renderMain();
         });
@@ -1789,10 +1792,12 @@
     return section;
   }
 
+  var forceSetupView = false;
+
   function renderMain() {
     var container = document.getElementById('mainArea');
     container.innerHTML = '';
-    var game = getActiveGame();
+    var game = forceSetupView ? null : getActiveGame();
     document.getElementById('menuBtn').style.display = game ? '' : 'none';
     var subtitleEl = document.getElementById('headerSubtitle');
     if (game) subtitleEl.textContent = game.title ? game.title : 'İsimsiz Oyun';
@@ -2005,6 +2010,12 @@
   var actionOverlay = document.getElementById('actionOverlay');
   document.getElementById('menuBtn').addEventListener('click', function () { actionOverlay.classList.add('open'); });
   document.getElementById('cancelMenuBtn').addEventListener('click', function () { actionOverlay.classList.remove('open'); });
+
+  document.getElementById('backToMenuBtn').addEventListener('click', function () {
+    actionOverlay.classList.remove('open');
+    forceSetupView = true;
+    renderMain();
+  });
   actionOverlay.addEventListener('click', function (e) { if (e.target === actionOverlay) actionOverlay.classList.remove('open'); });
 
   var confirmOkHandler = null;
